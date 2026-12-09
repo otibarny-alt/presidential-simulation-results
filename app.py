@@ -15,7 +15,7 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.enums import TA_CENTER
 from reportlab.lib.units import mm
-from reportlab.platypus import SimpleDocTemplate, Table, TableStyle, Paragraph, Spacer, PageBreak
+from reportlab.platypus import Image as ReportImage, SimpleDocTemplate, Table, TableStyle, Paragraph, Spacer, PageBreak
 
 BASE_DIR=os.path.dirname(os.path.abspath(__file__))
 load_dotenv(os.path.join(BASE_DIR,".env"))
@@ -455,7 +455,12 @@ def build_results_pdf(summary):
  ward=friendly(f.get("ward")) or "All Wards"
  totals=summary.get("totals") or {}
  reporting=summary.get("reporting") or {}
+ banner = ReportImage(os.path.join(BASE_DIR, "static", "odm-results-report-banner.png"),
+                      width=165*mm, height=165*mm*139/672)
+ banner.hAlign = "CENTER"
  story=[
+     banner,
+     Spacer(1, 4*mm),
   Paragraph("2027 Presidential Nomination Results",title_style),
   Paragraph("<b>TRAINING / SIMULATION ONLY — NON-BINDING</b>",notice_style),
   Paragraph(f"<b>County:</b> {escape(county)}<br/><b>Constituency:</b> {escape(constituency)}<br/><b>Ward:</b> {escape(ward)}",meta_style),

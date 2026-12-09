@@ -22,9 +22,15 @@ table{width:100%;border-collapse:collapse}th,td{padding:9px;border-bottom:1px so
 
 .dashboard-title-year { white-space: nowrap; }
 .dashboard-title-logo { width: auto; height: 1.45em; vertical-align: middle; margin-inline-end: .25em; }
+
+.results-report-banner { display: none; }
+@media print {
+  .results-report-banner { display: block; width: 100%; max-width: 165mm; height: auto; margin: 0 auto 5mm; }
+}
 </style>
 </head>
 <body>
+<img id="results-report-banner" class="results-report-banner" src="{{ url_for('static', filename='odm-results-report-banner.png') }}" width="672" height="139" alt="Orange Democratic Movement">
 <div class="results-brand-banner" style="background:#fff;border-bottom:1px solid var(--line);padding:12px 18px;text-align:center"><img src="{{ url_for('static',filename='odm_orange_voting_banner.png') }}" alt="ODM 2027 Party Primaries Voting System" style="display:block;width:100%;max-width:672px;max-height:112px;height:auto;object-fit:contain;margin:0 auto"></div>
 <div class="wrap">
  <div class="header">
