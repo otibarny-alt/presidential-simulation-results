@@ -268,6 +268,24 @@ def membership_registered(snapshot,county="",constituency="",ward="",poll_statio
   return sum(authoritative_count(value) for value in constituencies)
  return authoritative_count()
 
+
+def record_vote_method_totals(totals, row):
+    """Add the split for a filtered stream, preserving unknown historical counts."""
+    votes = to_int(row.get("candidate_selections"))
+    if votes == 0:
+        return
+    for key in totals:
+        value = row.get(key)
+        if totals[key] is None or not isinstance(value, int) or value < 0:
+            totals[key] = None
+        else:
+            totals[key] += value
+
+
+def vote_method_label(total):
+    return "Unavailable" if total is None else f"{total:,}"
+
+
 def summary_payload(county="",constituency="",ward=""):
  snap=fetch_snapshot()
  expected=filtered_expected(county,constituency,ward)
@@ -286,8 +304,10 @@ def summary_payload(county="",constituency="",ward=""):
    candidate_votes[cid]=0
 
  candidate_selections=skipped=participants=0
+ method_totals = dict(electronic_votes_cast=0, paper_votes_cast=0)
  for row in closed_streams:
   candidate_selections+=to_int(row.get("candidate_selections"))
+  record_vote_method_totals(method_totals, row)
   skipped+=to_int(row.get("skipped"))
   participants+=to_int(row.get("participants"))
   names=row.get("candidate_names") or {}
@@ -360,6 +380,8 @@ def summary_payload(county="",constituency="",ward=""):
   "candidates":ranked,
   "candidate_series":[{"candidate":x["candidate"],"votes":x["votes"]} for x in ranked],
   "totals":{
+   **method_totals,
+   "total_votes_cast": candidate_selections,
    "candidate_selections":candidate_selections,
    "skipped":skipped,
    "participants":participants,
@@ -438,6 +460,8 @@ def build_results_pdf(summary):
   Paragraph("<b>TRAINING / SIMULATION ONLY — NON-BINDING</b>",notice_style),
   Paragraph(f"<b>County:</b> {escape(county)}<br/><b>Constituency:</b> {escape(constituency)}<br/><b>Ward:</b> {escape(ward)}",meta_style),
   Paragraph(
+   f"<b>Electronic Votes Cast:</b> {vote_method_label(totals.get('electronic_votes_cast'))} &nbsp;&nbsp; "
+   f"<b>Paper Votes Cast:</b> {vote_method_label(totals.get('paper_votes_cast'))}<br/>"
    f"<b>Total Votes Cast:</b> {to_int(totals.get('candidate_selections')):,} &nbsp;&nbsp; "
 
    f"<b>Participants:</b> {to_int(totals.get('participants')):,}<br/>"
