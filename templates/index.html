@@ -19,13 +19,16 @@ table{width:100%;border-collapse:collapse}th,td{padding:9px;border-bottom:1px so
 .scroll{max-height:500px;overflow:auto}.tabs{display:flex;gap:8px;margin:18px 0 8px}.tabs button.active{background:#222;color:#fff}.hidden{display:none}
 @media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
 @media(max-width:560px){.cards{grid-template-columns:1fr}.header{align-items:flex-start;flex-direction:column}}
+
+.dashboard-title-year { white-space: nowrap; }
+.dashboard-title-logo { width: auto; height: 1.45em; vertical-align: middle; margin-inline-end: .25em; }
 </style>
 </head>
 <body>
 <div class="results-brand-banner" style="background:#fff;border-bottom:1px solid var(--line);padding:12px 18px;text-align:center"><img src="{{ url_for('static',filename='odm_orange_voting_banner.png') }}" alt="ODM 2027 Party Primaries Voting System" style="display:block;width:100%;max-width:672px;max-height:112px;height:auto;object-fit:contain;margin:0 auto"></div>
 <div class="wrap">
  <div class="header">
-  <div><h1>2027 Presidential Nomination Results Dashboard</h1><div class="muted">Live aggregated presidential nomination results</div></div>
+  <div><h1><span class="dashboard-title-year"><img class="dashboard-title-logo" src="{{ url_for('static', filename='odm-results-logo.jpg') }}" alt="ODM" width="750" height="750">2027</span> Presidential Nomination Results Dashboard</h1><div class="muted">Live aggregated presidential nomination results</div></div>
   <div><button onclick="refreshData()">Refresh Now</button> <a href="/logout">Logout</a></div>
  </div>
  <div class="simulation">TRAINING / SIMULATION ONLY — NOT OFFICIAL ELECTION RESULTS</div>
