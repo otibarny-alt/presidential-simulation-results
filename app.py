@@ -455,7 +455,7 @@ def build_results_pdf(summary):
  ward=friendly(f.get("ward")) or "All Wards"
  totals=summary.get("totals") or {}
  reporting=summary.get("reporting") or {}
- banner = ReportImage(os.path.join(BASE_DIR, "static", "odm-results-report-banner.png"),
+ banner = ReportImage(os.path.join(BASE_DIR, "static", "odm-result-and-tallies-banner.png"),
                       width=165*mm, height=165*mm*139/672)
  banner.hAlign = "CENTER"
  story=[
